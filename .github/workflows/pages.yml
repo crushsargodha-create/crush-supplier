@@ -36,9 +36,8 @@ jobs:
 
       - name: Build Angular app
         shell: bash
-        run: |
-          REPOSITORY_NAME="${GITHUB_REPOSITORY#*/}"
-          npx ng build --configuration production --base-href "/${REPOSITORY_NAME}/"
+        # Served from the custom domain sargodhacrush.com, so the site lives at the root path.
+        run: npx ng build --configuration production --base-href "/"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
