@@ -36,13 +36,25 @@ jobs:
 
       - name: Build Angular app
         shell: bash
-        # Served from the custom domain sargodhacrush.com, so the site lives at the root path.
-        run: npx ng build --configuration production --base-href "/"
+        # While the site is under construction, visitors to sargodhacrush.com see the
+        # coming-soon page, and the real site is built into a private preview folder.
+        # To launch: build with --base-href "/", upload dist/gujr-crush-supplier/browser
+        # instead of site, and remove the coming-soon steps.
+        run: npx ng build --configuration production --base-href "/preview-ac752e2e/"
+
+      - name: Assemble coming-soon site
+        shell: bash
+        run: |
+          mkdir -p site
+          cp -r coming-soon/. site/
+          cp public/assets/sargodha-premium-aggregates-logo.jpeg site/logo.jpeg
+          cp -r dist/gujr-crush-supplier/browser site/preview-ac752e2e
+          printf 'User-agent: *\nDisallow: /\n' > site/robots.txt
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/gujr-crush-supplier/browser
+          path: site
 
   deploy:
     environment:
