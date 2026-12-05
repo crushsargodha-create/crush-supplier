@@ -5,11 +5,9 @@
         <a href="#best-sellers" (click)="closeMobileMenu()">Buy Crush</a>
         <button type="button" aria-label="Open Buy Crush menu" class="icon-button chevron"></button>
         <div class="dropdown" aria-label="Buy Crush categories">
-          <a href="#categories" (click)="closeMobileMenu()">Building Material</a>
-          <a href="#categories" (click)="closeMobileMenu()">A Class</a>
-          <a href="#categories" (click)="closeMobileMenu()">B Class</a>
-          <a href="#categories" (click)="closeMobileMenu()">C Class</a>
-          <a href="#categories" (click)="closeMobileMenu()">Road Material</a>
+          @for (category of categoryList; track category.slug) {
+            <a [href]="categoryHref(category.slug)" (click)="closeMobileMenu()">{{ category.title }}</a>
+          }
         </div>
       </div>
       <a href="#best-sellers" (click)="closeMobileMenu()">Products</a>
@@ -50,6 +48,93 @@
   </div>
 </header>
 
+@if (activeCategory(); as category) {
+<main class="category-page">
+  <section class="category-hero">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="#">Home</a>
+      @if (activeParent(); as parent) {
+        <span aria-hidden="true">/</span>
+        <a [href]="categoryHref(parent.slug)">{{ parent.title }}</a>
+      }
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ category.title }}</span>
+    </nav>
+    <h1>{{ category.title }}</h1>
+    <p>{{ category.description }}</p>
+  </section>
+
+  @if (activeSubcategories().length) {
+    <nav class="subcategory-links" aria-label="Subcategories">
+      @for (sub of activeSubcategories(); track sub.slug) {
+        <a [href]="categoryHref(sub.slug)">
+          {{ sub.title }} <small>({{ productCountLabel(sub.slug) }})</small>
+        </a>
+      }
+    </nav>
+  }
+
+  <section class="products-section category-products">
+    <div class="category-toolbar">
+      <p>
+        Showing all {{ activeProducts().length }}
+        {{ activeProducts().length === 1 ? 'result' : 'results' }}
+      </p>
+      <label>
+        <span class="visually-hidden">Sort products</span>
+        <select [value]="sortOrder()" (change)="setSortOrder($any($event.target).value)">
+          <option value="default">Default sorting</option>
+          <option value="name-asc">Sort by name: A to Z</option>
+          <option value="name-desc">Sort by name: Z to A</option>
+        </select>
+      </label>
+    </div>
+
+    @if (activeProducts().length) {
+      <div class="product-grid">
+        @for (product of activeProducts(); track product.title) {
+          <article class="product-card">
+            <a
+              class="product-image"
+              [href]="productWhatsappHref(product)"
+              target="_blank"
+              rel="noopener"
+              aria-label="Request quote for {{ product.title }}"
+            >
+              <img [src]="product.image" [alt]="product.title" loading="lazy" />
+              <span>Request Quote</span>
+            </a>
+            <p class="product-category">{{ categoryTitle(product.category) }}</p>
+            <h3>
+              <a [href]="productWhatsappHref(product)" target="_blank" rel="noopener">{{ product.title }}</a>
+            </h3>
+            <p class="product-detail">{{ product.detail }}</p>
+            <div class="product-actions">
+              <a [href]="productWhatsappHref(product)" target="_blank" rel="noopener">WhatsApp Quote</a>
+              <a [href]="callHref">Call</a>
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <p class="category-empty">
+        No products in this category yet. Call or WhatsApp us for current stock and rates.
+      </p>
+    }
+  </section>
+
+  <section class="bulk-cta">
+    <h2>Need Bulk Aggregate? Call Us Today for Competitive Pricing!</h2>
+    <p>Share your material type, quantity, and delivery city for fast rate confirmation.</p>
+    <div class="button-row button-row-center">
+      <a class="button button-dark" [href]="callHref">Call {{ primaryPhone }}</a>
+      <a class="button button-outline" [href]="whatsappHref" target="_blank" rel="noopener">
+        WhatsApp Quote
+      </a>
+    </div>
+  </section>
+</main>
+} @else {
 <main>
   <section class="hero" aria-label="Premium crushed stone and gravel">
     <div class="hero-content">
@@ -183,7 +268,7 @@
       @for (category of categories; track category.title) {
         <a
           class="category-card"
-          href="#best-sellers"
+          [href]="category.href"
           aria-label="Visit product category {{ category.title }}"
         >
           <img [src]="category.image" [alt]="category.title" loading="lazy" />
@@ -234,6 +319,7 @@
     </div>
   </section>
 </main>
+}
 
 <footer class="site-footer" id="footer">
   <div class="footer-grid">
