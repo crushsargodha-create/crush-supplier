@@ -299,6 +299,12 @@
           </dd>
         </div>
         <div>
+          <dt>Secondary</dt>
+          <dd>
+            <a [href]="secondaryCallHref">{{ secondaryPhone }}</a>
+          </dd>
+        </div>
+        <div>
           <dt>WhatsApp</dt>
           <dd>
             <a [href]="whatsappHref" target="_blank" rel="noopener">{{ primaryPhone }}</a>
@@ -335,6 +341,7 @@
     <div>
       <h3>Customer care</h3>
       <p><strong>Call:</strong> <a [href]="callHref">{{ primaryPhone }}</a></p>
+      <p><strong>Secondary:</strong> <a [href]="secondaryCallHref">{{ secondaryPhone }}</a></p>
       <p>
         <strong>WhatsApp:</strong>
         <a [href]="whatsappHref" target="_blank" rel="noopener">{{ primaryPhone }}</a>
