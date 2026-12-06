@@ -26,11 +26,15 @@ const CATEGORY_PREFIX = '#/category/';
   styleUrl: './app.scss',
 })
 export class App {
-  protected readonly primaryPhone = '+92 300 6126774';
+  // Primary number: used for calls and WhatsApp everywhere on the site.
+  protected readonly primaryPhone = '+92 371 1626774';
+  // Secondary number: shown as an extra call option.
+  protected readonly secondaryPhone = '+92 300 6126774';
   protected readonly businessAddress = 'Pull 111 Market Sargodha';
-  protected readonly callHref = 'tel:+923006126774';
+  protected readonly callHref = 'tel:+923711626774';
+  protected readonly secondaryCallHref = 'tel:+923006126774';
   protected readonly whatsappHref =
-    'https://wa.me/923006126774?text=I%20need%20a%20bulk%20crush%20aggregate%20quote.';
+    'https://wa.me/923711626774?text=I%20need%20a%20bulk%20crush%20aggregate%20quote.';
   protected readonly mobileMenuOpen = signal(false);
 
   protected readonly trustSignals = [
@@ -245,7 +249,7 @@ export class App {
 
   protected productWhatsappHref(product: Product): string {
     const text = `I need a quote for ${product.title}.`;
-    return `https://wa.me/923006126774?text=${encodeURIComponent(text)}`;
+    return `https://wa.me/923711626774?text=${encodeURIComponent(text)}`;
   }
 
   protected setSortOrder(value: string): void {
