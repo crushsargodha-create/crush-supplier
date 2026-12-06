@@ -6,7 +6,12 @@
         <button type="button" aria-label="Open Buy Crush menu" class="icon-button chevron"></button>
         <div class="dropdown" aria-label="Buy Crush categories">
           @for (category of categoryList; track category.slug) {
-            <a [href]="categoryHref(category.slug)" (click)="closeMobileMenu()">{{ category.title }}</a>
+            <a
+              [href]="categoryHref(category.slug)"
+              [class.dropdown-sub]="!!category.parent"
+              (click)="closeMobileMenu()"
+              >{{ category.title }}</a
+            >
           }
         </div>
       </div>
