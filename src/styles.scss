@@ -1402,3 +1402,20 @@ p {
     margin-top: 32px;
   }
 }
+
+/* Buy Crush menu: classes sit indented under their parent category */
+.dropdown a.dropdown-sub {
+  padding: 6px 18px 6px 34px;
+  color: #555;
+  font-size: 12.5px;
+}
+
+.dropdown a:not(.dropdown-sub) {
+  font-weight: 600;
+}
+
+.dropdown a:not(.dropdown-sub):not(:first-child) {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+}
