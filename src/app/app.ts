@@ -1,6 +1,13 @@
 import { Component, computed, signal } from '@angular/core';
 
-type CategorySlug = 'building-material' | 'a-class' | 'b-class' | 'c-class' | 'road-material';
+type CategorySlug =
+  | 'building-material'
+  | 'a-class'
+  | 'b-class'
+  | 'c-class'
+  | 'road-material'
+  | 'road-class-a'
+  | 'road-class-b';
 
 interface Product {
   title: string;
@@ -72,14 +79,13 @@ export class App {
   ];
 
   // Every category page reads from these two lists. To add, remove or rename a product,
-  // edit `products` below; the category pages and product counts update automatically.
+  // edit `products` below; the category pages, menu and product counts update automatically.
   protected readonly categoryList: Category[] = [
     {
       slug: 'building-material',
       title: 'Building Material',
       image: 'assets/category-building.jpg',
-      description:
-        'Plant crush and semi plant crush in every standard size for houses, commercial buildings, foundations and RCC work.',
+      description: 'Plant, semi plant and regular crush in every standard size for houses, commercial buildings, foundations and RCC work.',
     },
     {
       slug: 'a-class',
@@ -100,13 +106,27 @@ export class App {
       title: 'C Class',
       parent: 'building-material',
       image: 'assets/product-pan-crush.webp',
-      description: 'Regular crush for plaster, flooring and finishing works.',
+      description: 'Regular crush for non-structural work, plaster, flooring and finishing.',
     },
     {
       slug: 'road-material',
       title: 'Road Material',
       image: 'assets/product-water-bound.webp',
-      description: 'Water Bound, Base Course and Sub Base material for roads and site development.',
+      description: 'Base course, sub base, water bound and stone dust for roads and site development.',
+    },
+    {
+      slug: 'road-class-a',
+      title: 'Class A',
+      parent: 'road-material',
+      image: 'assets/product-water-bound.webp',
+      description: 'Plant-grade road material for highways, main roads and heavy traffic.',
+    },
+    {
+      slug: 'road-class-b',
+      title: 'Class B',
+      parent: 'road-material',
+      image: 'assets/crushed-stone-plant.jpg',
+      description: 'Economical road material for access roads, streets and yards.',
     },
   ];
 
@@ -114,68 +134,116 @@ export class App {
     {
       title: 'Plant Crush | Poni | A Class | 25mm to 38mm',
       category: 'a-class',
-      detail: 'High-strength plant crush for foundations and RCC work.',
+      detail: 'Large plant crush for foundations, RCC and heavy-duty concrete.',
       image: 'assets/product-poni.webp',
+    },
+    {
+      title: 'Plant Crush | Adhi Full | A Class | 20mm To 25mm',
+      category: 'a-class',
+      detail: 'Full-size plant crush for slabs, beams and structural concrete.',
+      image: 'assets/category-a-class.jpg',
     },
     {
       title: 'Plant Crush | Adhi Down | A Class | 16mm To 20mm',
       category: 'a-class',
-      detail: 'Consistent graded aggregate for concrete and commercial builds.',
+      detail: 'Graded plant crush for concrete and commercial builds.',
       image: 'assets/product-adhi-down.webp',
     },
     {
-      title: 'Plant Crush | 3 Sutar | A Class | 10mm To 15mm',
+      title: 'Plant Crush | 3 Sutter | A Class | 10mm To 16mm',
       category: 'a-class',
-      detail: 'Medium plant crush for slabs, beams and general concrete.',
-      image: 'assets/category-a-class.jpg',
+      detail: 'Medium plant crush for columns, lintels and general concrete.',
+      image: 'assets/category-b-class.webp',
     },
     {
-      title: 'Plant Crush | Pan Crush | A Class | 5mm To 10mm',
+      title: 'Plant Crush | Pan Crush | A Class | 5 mm To 10 mm',
       category: 'a-class',
       detail: 'Fine plant crush for lightweight concrete and finishing works.',
       image: 'assets/product-pan-crush.webp',
     },
     {
-      title: 'Semi Plant Crush | 3 Sutar | B Class | 10mm To 15mm',
+      title: 'Semi Plant Crush | Adhi Down | B Class | 16 mm To 20 mm',
+      category: 'b-class',
+      detail: 'Economical graded crush for everyday concrete work.',
+      image: 'assets/product-adhi-down.webp',
+    },
+    {
+      title: 'Semi Plant Crush | 3 Sutter | B Class | 10 mm To 15 mm',
       category: 'b-class',
       detail: 'Economical medium crush for general construction.',
       image: 'assets/category-b-class.webp',
     },
     {
-      title: 'Semi Plant Crush | Adhi Down | B Class | 16mm To 20mm',
-      category: 'b-class',
-      detail: 'Graded semi plant crush for everyday concrete work.',
-      image: 'assets/product-adhi-down.webp',
-    },
-    {
-      title: 'Semi Plant Crush | Pan Crush | B Class | 5mm To 10mm',
+      title: 'Semi Plant Crush | Pan Crush | B Class | 5 mm To 10 mm',
       category: 'b-class',
       detail: 'Fine semi plant crush for flooring and small works.',
       image: 'assets/product-pan-crush.webp',
     },
     {
-      title: 'Regular Crush | Pan Crush | C Class | 5mm To 10mm',
+      title: 'Regular Crush | Adhi Down | C Class | 16 mm To 20 mm',
       category: 'c-class',
-      detail: 'Fine regular crush for plaster, flooring, and finishing works.',
+      detail: 'Budget crush for boundary walls, paths and non-structural work.',
+      image: 'assets/product-adhi-down.webp',
+    },
+    {
+      title: 'Regular Crush | 3 Sutter | C Class | 10 mm To 15 mm',
+      category: 'c-class',
+      detail: 'Budget medium crush for fills, floors and light concrete.',
+      image: 'assets/category-b-class.webp',
+    },
+    {
+      title: 'Regular Crush | Pan Crush | C Class | 5 mm TO 10 mm',
+      category: 'c-class',
+      detail: 'Fine regular crush for plaster, flooring and finishing works.',
       image: 'assets/product-pan-crush.webp',
     },
     {
-      title: 'A Class | Water Bound | 2 Inch To 3 Inch',
-      category: 'road-material',
-      detail: 'Road-grade water bound material for base and sub-base layers.',
-      image: 'assets/product-water-bound.webp',
-    },
-    {
-      title: 'Base Course Aggregate',
-      category: 'road-material',
-      detail: 'Graded base course material for road and pavement construction.',
+      title: 'A Class | Base Course Aggregate | 1 Inch To 2 Inch',
+      category: 'road-class-a',
+      detail: 'Graded base course aggregate for roads and pavements.',
       image: 'assets/crushed-stone-plant.jpg',
     },
     {
-      title: 'Sub Base Aggregate',
-      category: 'road-material',
-      detail: 'Sub base material for roads, yards and site development.',
-      image: 'assets/deals-aggregate.png',
+      title: 'A Class | Sub Base | Mix Bajar',
+      category: 'road-class-a',
+      detail: 'Mixed sub base material for road beds, yards and site development.',
+      image: 'assets/category-building.jpg',
+    },
+    {
+      title: 'A Class | Water Bound | 2 Inch To 3 Inch',
+      category: 'road-class-a',
+      detail: 'Road-grade water bound macadam for base and sub-base layers.',
+      image: 'assets/product-water-bound.webp',
+    },
+    {
+      title: 'Plant Stone Dust | A Class | 0.5 mm',
+      category: 'road-class-a',
+      detail: 'Fine plant stone dust for blinding, paving joints and fills.',
+      image: 'assets/conveyor-aggregate.png',
+    },
+    {
+      title: 'B Class | Base Course Aggregate | 1 Inch To 2 Inch',
+      category: 'road-class-b',
+      detail: 'Economical base course aggregate for access roads and yards.',
+      image: 'assets/crushed-stone-plant.jpg',
+    },
+    {
+      title: 'B Class | Sub Base | Mix Bajar',
+      category: 'road-class-b',
+      detail: 'Economical mixed sub base for road beds and leveling.',
+      image: 'assets/category-building.jpg',
+    },
+    {
+      title: 'B Class | Water Bound | 2 Inch To 3 Inch',
+      category: 'road-class-b',
+      detail: 'Economical water bound material for base and sub-base layers.',
+      image: 'assets/product-water-bound.webp',
+    },
+    {
+      title: 'Semi Plant Stone Dust | B Class',
+      category: 'road-class-b',
+      detail: 'Semi plant stone dust for fills, blinding and paving joints.',
+      image: 'assets/conveyor-aggregate.png',
     },
   ];
 
