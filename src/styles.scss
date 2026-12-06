@@ -1187,31 +1187,73 @@ p {
   }
 }
 
-/* "Trusted since 1985" highlight in the About section */
-.trust-highlight {
-  display: flex;
-  align-items: stretch;
-  gap: 22px;
-  margin: 8px 0 30px;
-  padding: 22px 24px;
-  background: var(--soft);
-  border-left: 4px solid var(--gold);
-}
-
-.trust-highlight-badge {
-  flex: 0 0 auto;
-  align-self: flex-start;
-  display: grid;
-  place-content: center;
-  width: 104px;
-  height: 104px;
-  padding: 10px;
+/* "Trusted since 1985" band between the hero and the About section */
+.heritage-band {
   background: var(--ink);
   color: #fff;
+  border-top: 4px solid var(--gold);
+  padding: 44px 24px;
+}
+
+.heritage-inner {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 48px;
+}
+
+.heritage-year {
+  display: grid;
+  justify-items: center;
+  padding-right: 48px;
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.heritage-year span {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.heritage-year strong {
+  font-family: var(--font-display);
+  font-size: 76px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--gold);
+}
+
+.heritage-copy h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.heritage-copy p {
+  margin: 0;
+  max-width: 620px;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.7;
+}
+
+.heritage-stats {
+  margin: 0;
+  display: flex;
+  gap: 36px;
+}
+
+.heritage-stats div {
   text-align: center;
 }
 
-.trust-highlight-badge strong {
+.heritage-stats dt {
   font-family: var(--font-display);
   font-size: 40px;
   font-weight: 600;
@@ -1219,27 +1261,65 @@ p {
   color: var(--gold);
 }
 
-.trust-highlight-badge span {
-  margin-top: 6px;
-  font-size: 11px;
+.heritage-stats dd {
+  margin: 8px 0 0;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
 }
 
-.section-copy .trust-highlight p.trust-highlight-title {
-  margin: 0 0 6px;
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 700;
-  text-align: left;
-  text-transform: uppercase;
+@media (max-width: 980px) {
+  .heritage-inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .heritage-year {
+    padding-right: 32px;
+  }
+
+  .heritage-stats {
+    grid-column: 1 / -1;
+    justify-content: center;
+    gap: 56px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+  }
 }
 
-.section-copy .trust-highlight-copy p:last-child {
-  margin: 0;
-  color: #333;
-  text-align: left;
+@media (max-width: 640px) {
+  .heritage-band {
+    padding: 36px 20px;
+  }
+
+  .heritage-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 22px;
+  }
+
+  .heritage-year {
+    padding: 0 0 20px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .heritage-year strong {
+    font-size: 60px;
+  }
+
+  .heritage-copy h2 {
+    font-size: 32px;
+  }
+
+  .heritage-copy p {
+    margin: 0 auto;
+  }
+
+  .heritage-stats {
+    gap: 40px;
+  }
 }
 
 .footer-brand img {
@@ -1257,17 +1337,4 @@ p {
 .footer-brand .footer-about-link {
   margin-top: 12px;
   text-decoration: underline;
-}
-
-@media (max-width: 640px) {
-  .trust-highlight {
-    flex-direction: column;
-    padding: 20px;
-  }
-
-  .trust-highlight-badge {
-    width: 100%;
-    height: auto;
-    padding: 14px;
-  }
 }
