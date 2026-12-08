@@ -2,7 +2,7 @@
   <div class="header-inner">
     <nav class="nav-group nav-group-left" aria-label="Primary navigation">
       <div class="menu-item has-menu">
-        <a href="#best-sellers" (click)="closeMobileMenu()">Buy Crush</a>
+        <a [href]="shopHref" (click)="closeMobileMenu()">Buy Crush</a>
         <button type="button" aria-label="Open Buy Crush menu" class="icon-button chevron"></button>
         <div class="dropdown" aria-label="Buy Crush categories">
           @for (category of categoryList; track category.slug) {
@@ -15,7 +15,7 @@
           }
         </div>
       </div>
-      <a href="#best-sellers" (click)="closeMobileMenu()">Products</a>
+      <a [href]="shopHref" (click)="closeMobileMenu()">Products</a>
       <a href="#service" (click)="closeMobileMenu()">Delivery</a>
     </nav>
 
@@ -53,7 +53,74 @@
   </div>
 </header>
 
-@if (activeCategory(); as category) {
+@if (shopOpen()) {
+<main class="category-page shop-page">
+  <section class="category-hero">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="#">Home</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Shop</span>
+    </nav>
+    <h1>Shop</h1>
+    <p>Every crush and aggregate we supply, grouped by category and class.</p>
+  </section>
+
+  <nav class="subcategory-links" aria-label="Shop categories">
+    @for (group of shopGroups; track group.category.slug) {
+      <a
+        [href]="categoryHref(group.category.slug)"
+        (click)="$event.preventDefault(); scrollToShopGroup(group.category.slug)"
+      >
+        {{ group.category.title }} <small>({{ group.total }} Products)</small>
+      </a>
+    }
+  </nav>
+
+  @for (group of shopGroups; track group.category.slug) {
+    <section class="products-section shop-group" [id]="'shop-' + group.category.slug">
+      <div class="shop-group-head">
+        <h2>{{ group.category.title }}</h2>
+        <a [href]="categoryHref(group.category.slug)">View all {{ group.total }}</a>
+      </div>
+      @for (cls of group.classes; track cls.category.slug) {
+        <div class="shop-class">
+          <h3>
+            <a [href]="categoryHref(cls.category.slug)">{{ cls.category.title }}</a>
+            <small>{{ cls.products.length }} {{ cls.products.length === 1 ? 'product' : 'products' }}</small>
+          </h3>
+          <div class="product-grid">
+            @for (product of cls.products; track product.title) {
+              <article class="product-card">
+                <a
+                  class="product-image"
+                  [href]="productWhatsappHref(product)"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Request quote for {{ product.title }}"
+                >
+                  <img [src]="product.image" [alt]="product.title" loading="lazy" />
+                  <span>Request Quote</span>
+                </a>
+                <p class="product-category">{{ cls.category.title }}</p>
+                <h3>
+                  <a [href]="productWhatsappHref(product)" target="_blank" rel="noopener">{{
+                    product.title
+                  }}</a>
+                </h3>
+                <p class="product-detail">{{ product.detail }}</p>
+                <div class="product-actions">
+                  <a [href]="productWhatsappHref(product)" target="_blank" rel="noopener">WhatsApp Quote</a>
+                  <a [href]="callHref">Call</a>
+                </div>
+              </article>
+            }
+          </div>
+        </div>
+      }
+    </section>
+  }
+</main>
+} @else if (activeCategory(); as category) {
 <main class="category-page">
   <section class="category-hero">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -145,7 +212,7 @@
     <div class="hero-content">
       <h1>Premium crushed stone and gravel for any project.</h1>
       <div class="hero-actions">
-        <a class="button button-dark" href="#best-sellers">Browse Products</a>
+        <a class="button button-dark" [href]="shopHref">Browse Products</a>
         <a class="button button-light" [href]="whatsappHref" target="_blank" rel="noopener">
           Get Bulk Quote
         </a>
@@ -213,7 +280,7 @@
         down), 3 Sutar, and Pan Crush, suitable for every stage of construction work.
       </p>
       <div class="button-row">
-        <a class="button button-dark" href="#best-sellers">Shop now</a>
+        <a class="button button-dark" [href]="shopHref">Shop now</a>
         <a class="button button-outline" [href]="callHref">Call Supplier</a>
       </div>
     </div>
@@ -286,7 +353,7 @@
   <section class="deal-strip">
     <div class="deal-copy">
       <p>Find the best deals of crush all over Punjab Pakistan</p>
-      <a class="button button-dark" href="#best-sellers">Shop Now</a>
+      <a class="button button-dark" [href]="shopHref">Shop Now</a>
     </div>
     <img src="assets/deals-aggregate.png" alt="different crush aggregate samples" loading="lazy" />
   </section>
@@ -395,7 +462,7 @@
     <div>
       <h3>Useful links</h3>
       <a href="#about">About Us</a>
-      <a href="#best-sellers">Products</a>
+      <a [href]="shopHref">Products</a>
       <a href="#contact">Wholesale</a>
       <a href="#contact">Bulk Quote</a>
     </div>
