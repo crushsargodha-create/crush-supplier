@@ -1419,3 +1419,72 @@ p {
   padding-top: 12px;
   border-top: 1px solid #eee;
 }
+
+/* Shop page (#/shop): all products grouped by category and class */
+.shop-group {
+  padding-top: 48px;
+  padding-bottom: 24px;
+  scroll-margin-top: 24px;
+}
+
+.shop-group:last-child {
+  padding-bottom: 80px;
+}
+
+.shop-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 8px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.shop-group-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.shop-group-head a,
+.shop-class > h3 a {
+  text-decoration: underline;
+}
+
+.shop-group-head a {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.shop-class {
+  padding-top: 28px;
+}
+
+.shop-class > h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 20px;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.shop-class > h3 small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: none;
+}
+
+@media (max-width: 640px) {
+  .shop-group-head h2 {
+    font-size: 34px;
+  }
+}
