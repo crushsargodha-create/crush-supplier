@@ -25,6 +25,7 @@ interface Category {
 }
 
 const CATEGORY_PREFIX = '#/category/';
+const SHOP_HASH = '#/shop';
 
 @Component({
   selector: 'app-root',
@@ -263,6 +264,20 @@ export class App {
 
   /** Category whose page is open, or null on the home page. Driven by the URL hash. */
   protected readonly activeSlug = signal<CategorySlug | null>(null);
+  /** True while the "all products" shop page (#/shop) is open. */
+  protected readonly shopOpen = signal(false);
+  protected readonly shopHref = SHOP_HASH;
+
+  /** All products for the shop page, grouped by main category and then by class. */
+  protected readonly shopGroups = this.categoryList
+    .filter((main) => !main.parent)
+    .map((main) => ({
+      category: main,
+      total: this.productsIn(main.slug).length,
+      classes: this.categoryList
+        .filter((sub) => sub.parent === main.slug)
+        .map((sub) => ({ category: sub, products: this.productsIn(sub.slug) })),
+    }));
   protected readonly sortOrder = signal<'default' | 'name-asc' | 'name-desc'>('default');
 
   protected readonly activeCategory = computed(() => {
@@ -320,6 +335,11 @@ export class App {
     return `https://wa.me/923711626774?text=${encodeURIComponent(text)}`;
   }
 
+  /** Shop page: jump to a category's section without leaving the page. */
+  protected scrollToShopGroup(slug: CategorySlug): void {
+    document.getElementById('shop-' + slug)?.scrollIntoView({ behavior: 'smooth' });
+  }
+
   protected setSortOrder(value: string): void {
     if (value === 'name-asc' || value === 'name-desc') {
       this.sortOrder.set(value);
@@ -341,7 +361,16 @@ export class App {
 
   private syncWithHash(): void {
     const hash = window.location.hash;
-    const wasOnCategory = this.activeSlug() !== null;
+    const wasOnCategory = this.activeSlug() !== null || this.shopOpen();
+
+    if (hash.replace(/\/$/, '') === SHOP_HASH) {
+      this.activeSlug.set(null);
+      this.shopOpen.set(true);
+      this.closeMobileMenu();
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    this.shopOpen.set(false);
 
     if (hash.startsWith(CATEGORY_PREFIX)) {
       const slug = hash.slice(CATEGORY_PREFIX.length).replace(/\/$/, '') as CategorySlug;
