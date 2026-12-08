@@ -106,7 +106,7 @@ export class App {
       slug: 'c-class',
       title: 'C Class',
       parent: 'building-material',
-      image: 'assets/product-pan-crush.webp',
+      image: 'assets/category-building.jpg',
       description: 'Regular crush for non-structural work, plaster, flooring and finishing.',
     },
     {
@@ -249,7 +249,7 @@ export class App {
   ];
 
   /** Cards in the "Shop by Category" section on the home page. */
-  protected readonly categories = (['a-class', 'b-class', 'building-material'] as CategorySlug[]).map(
+  protected readonly categories = (['a-class', 'b-class', 'c-class'] as CategorySlug[]).map(
     (slug) => {
       const category = this.findCategory(slug)!;
       const count = this.productsIn(slug).length;
@@ -335,6 +335,18 @@ export class App {
     return `https://wa.me/923711626774?text=${encodeURIComponent(text)}`;
   }
 
+  /**
+   * Jump straight to the top of a newly opened page. The site scrolls smoothly by default,
+   * which could leave a visitor at the bottom of a shorter page, so this jumps instantly and
+   * repeats once the new page has rendered.
+   */
+  private scrollToTop(): void {
+    const jump = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    jump();
+    setTimeout(jump);
+    requestAnimationFrame(() => requestAnimationFrame(jump));
+  }
+
   /** Shop page: jump to a category's section without leaving the page. */
   protected scrollToShopGroup(slug: CategorySlug): void {
     document.getElementById('shop-' + slug)?.scrollIntoView({ behavior: 'smooth' });
@@ -367,7 +379,7 @@ export class App {
       this.activeSlug.set(null);
       this.shopOpen.set(true);
       this.closeMobileMenu();
-      window.scrollTo({ top: 0 });
+      this.scrollToTop();
       return;
     }
     this.shopOpen.set(false);
@@ -380,7 +392,7 @@ export class App {
         }
         this.activeSlug.set(slug);
         this.closeMobileMenu();
-        window.scrollTo({ top: 0 });
+        this.scrollToTop();
         return;
       }
     }
@@ -396,7 +408,7 @@ export class App {
         if (target) {
           target.scrollIntoView();
         } else {
-          window.scrollTo({ top: 0 });
+          this.scrollToTop();
         }
       });
     }
